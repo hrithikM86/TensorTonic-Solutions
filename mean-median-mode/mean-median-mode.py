@@ -5,8 +5,9 @@ def mean_median_mode(x: list) -> dict:
     """
     Returns a dictionary with mean, median, and mode.
     """
-    x.sort()
+
     x = np.asarray(x)
+    x.sort()
     length, = x.shape
     
     # Mean
@@ -15,10 +16,14 @@ def mean_median_mode(x: list) -> dict:
         summation += nums
     mean = summation/length
 
+    # mean = np.mean(x)
+
     # Mode
 
-    dict = Counter(x)
-    mode = sorted([(k, v) for k, v in dict.items()], key = lambda x: x[1], reverse = True)[0][0]
+    count = Counter(x)
+    mode = sorted([(k, v) for k, v in count.items()], key = lambda x: x[1], reverse = True)[0][0]
+
+    # mode = count.most_common(1)[0][0]
 
     # Median
     if length % 2 == 1:
