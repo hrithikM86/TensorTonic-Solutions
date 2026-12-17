@@ -6,10 +6,17 @@ def expected_value_discrete(x: list, p: list) -> float:
     """
 
     # Numpy Broadcasting
-    x = np.asarray(x, dtype = float)
-    p = np.asarray(p, dtype = float)
+    # x = np.asarray(x, dtype = float)
+    # p = np.asarray(p, dtype = float)
     
-    Ex = np.sum(x*p)
+    # Ex = np.sum(x*p)
+
+
+
+    # Loops
+    Ex = 0
+    for xi, pi in zip(x, p):
+        Ex += xi*pi
 
     return Ex
 
