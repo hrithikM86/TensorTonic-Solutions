@@ -7,10 +7,12 @@ def mean_median_mode(x: list) -> dict:
     """
     x.sort()
     x = np.asarray(x)
-
-    # Mean
     length, = x.shape
-    summation = np.sum(x)
+    
+    # Mean
+    summation = 0
+    for nums in x:
+        summation += nums
     mean = summation/length
 
     # Mode
